@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+.env
+
+# Données importées : on garde seulement la structure des dossiers
+backend/uploads/*/*
+!backend/uploads/*/.gitkeep
+backend/generate_logs.py
+backend/tmp/*
+!backend/tmp/.gitkeep
+
+# Données et fichiers générés
+logstash/data/
+logsight_*.csv
+logsight_*.json
+logsight_*.txt
+
+*.log
+*.aux
+*.toc
+*.out
+
+# Éditeur et système
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
