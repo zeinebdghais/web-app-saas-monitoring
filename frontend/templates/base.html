@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}LogSight{% endblock %}</title>
+
+    <!-- Bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap Icons -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- CSS -->
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+    {% block extra_css %}{% endblock %}
+  </head>
+
+  <body>
+    <div class="app-container">
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <!-- Logo -->
+        <div class="sidebar-header">
+          <div class="logo-icon">
+            <i class="bi bi-activity"></i>
+          </div>
+          <span class="logo-text">Log<span>Sight</span></span>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="sidebar-nav">
+          <a href="{{ url_for('dashboard') }}" class="{{ nav_class('dashboard') }}">
+            <i class="bi bi-grid"></i>
+            <span>Vue d’ensemble</span>
+          </a>
+
+          <a href="{{ url_for('explorer') }}" class="{{ nav_class('explorer') }}">
+            <i class="bi bi-search"></i>
+            <span>Explorateur de journaux</span>
+          </a>
+
+          <a href="{{ url_for('upload') }}" class="{{ nav_class('upload') }}">
+            <i class="bi bi-upload"></i>
+            <span>Importer des journaux</span>
+          </a>
+
+          <a href="{{ url_for('analytics') }}" class="{{ nav_class('analytics') }}">
+            <i class="bi bi-bar-chart-line"></i>
+            <span>Analyses</span>
+          </a>
+
+          <a href="{{ url_for('activity_history') }}" class="{{ nav_class('activity_history') }}">
+            <i class="bi bi-activity"></i>
+            <span>Historique d’activité</span>
+          </a>
+
+          <a href="{{ url_for('settings') }}" class="{{ nav_class('settings') }}">
+            <i class="bi bi-gear"></i>
+            <span>Paramètres</span>
+          </a>
+        </nav>
+
+        <!-- User profile -->
+        <div class="sidebar-user">
+          <div class="user-avatar">ZD</div>
+          <div class="user-info">
+            <strong>Zeineb Dghais</strong>
+            <span>Administrateur · Acme Corp</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- MAIN AREA -->
+      <div class="main-container">
+        <!-- TOP NAVBAR -->
+        <header class="top-navbar">
+          <h1 class="page-title">
+            {% block page_title %}Importer des journaux{% endblock %}
+          </h1>
+
+          <div class="navbar-actions">
+            <!-- Notifications -->
+            <button class="notification-btn" aria-label="Notifications">
+              <i class="bi bi-bell"></i>
+              <span class="notification-dot"></span>
+            </button>
+
+            <!-- Avatar -->
+            <div class="navbar-avatar">ZD</div>
+          </div>
+        </header>
+
+        <!-- PAGE CONTENT -->
+        <main class="page-content">
+          <div class="content-area">{% block content %} {% endblock %}</div>
+        </main>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block extra_js %}{% endblock %}
+  </body>
+</html>

@@ -1,0 +1,84 @@
+{% extends "base.html" %} {% block title %}Importer des journaux - LogSight{% endblock %}
+{% block page_title %}Importer des journaux{% endblock %} {% block content %}
+
+<div class="upload-layout">
+  <!-- Zone d’importation -->
+  <section class="upload-card">
+    <div class="drop-zone" id="dropZone">
+      <div class="upload-icon">
+        <i class="bi bi-file-earmark-arrow-up"></i>
+      </div>
+
+      <h3>Glissez-déposez votre fichier de journaux ici</h3>
+
+      <p>CSV, JSON ou TXT · 50 Mo maximum</p>
+
+      <input type="file" id="fileInput" accept=".csv,.json,.txt" hidden />
+
+      <button type="button" class="browse-btn" id="browseBtn">
+        Parcourir les fichiers
+      </button>
+
+      <p id="selectedFile" class="selected-file"></p>
+    </div>
+  </section>
+
+  <!-- Formats pris en charge -->
+  <section class="formats-card">
+    <h3>Formats pris en charge</h3>
+
+    <p><strong>.csv</strong> — horodatage, niveau, source, message...</p>
+
+    <p><strong>.json</strong> — données de journaux JSON</p>
+
+    <p><strong>.txt</strong> — lignes brutes (nginx, syslog, journaux applicatifs)</p>
+
+    <div class="size-info">Taille maximale : <strong>50 Mo</strong> par fichier.</div>
+  </section>
+</div>
+
+<!-- Imports récents -->
+<section class="recent-card">
+  <div class="recent-header">
+    <h3>Imports récents</h3>
+  </div>
+
+  <div class="table-responsive">
+    <table class="imports-table">
+      <thead>
+        <tr>
+          <th>FICHIER</th>
+          <th>DATE</th>
+          <th>TAILLE</th>
+          <th>STATUT</th>
+        </tr>
+      </thead>
+
+      <tbody id="importsTableBody">
+        <tr>
+          <td colspan="4" class="empty-message">Chargement des fichiers importés...</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="imports-pagination">
+    <div class="imports-pagination-size">
+      <label for="importsPageSize">Lignes par page</label>
+      <select id="importsPageSize">
+        <option value="10" selected>10</option>
+        <option value="20">20</option>
+        <option value="50">50</option>
+      </select>
+    </div>
+
+    <span id="importsPaginationInfo" aria-live="polite">Chargement...</span>
+
+    <div class="imports-pagination-buttons">
+      <button id="importsPrevPage" type="button" disabled>Précédent</button>
+      <button id="importsNextPage" type="button" disabled>Suivant</button>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
