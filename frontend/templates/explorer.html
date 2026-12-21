@@ -1,0 +1,178 @@
+{% extends "base.html" %} {% block extra_css %}
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='css/explorer.css') }}"
+/>
+{% endblock %} {% block title %}Explorateur de journaux - LogSight{% endblock %} {% block
+page_title %}Explorateur de journaux{% endblock %} {% block content %}
+
+<div class="explorer-page">
+  <!-- Page Header -->
+  <div class="explorer-header">
+    <div>
+      <h2>Explorez vos journaux</h2>
+      <p>Recherchez, filtrez et consultez les journaux de vos applications.</p>
+    </div>
+
+    <!--<div class="explorer-stats">
+      <span class="status-indicator"></span>
+      <span>Elasticsearch connected</span>
+    </div> -->
+  </div>
+
+  <!-- Recherche et filtres -->
+  <section class="explorer-search-card">
+    <div class="search-input-wrapper">
+      <i class="bi bi-search"></i>
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Ex. délai dépassé, paiements, 10.12."
+        aria-label="Rechercher dans les journaux"
+      />
+    </div>
+
+    <div class="filters-row">
+      <div class="filter-group">
+        <select id="timeRangeFilter" aria-label="Période">
+          <option value="7d">7 derniers jours</option>
+          <option value="24h">24 dernières heures</option>
+          <option value="30d">30 derniers jours</option>
+          <option value="all" selected>Toute période</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <select id="levelFilter" aria-label="Niveau de journal">
+          <option value="">All levels</option>
+          <option value="DEBUG">DEBUG</option>
+          <option value="INFO">INFO</option>
+          <option value="WARN">WARN</option>
+          <option value="WARNING">WARNING</option>
+          <option value="ERROR">ERROR</option>
+          <option value="CRITICAL">CRITICAL</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <select id="sourceFilter" aria-label="Source des journaux">
+          <option value="">Toutes les sources</option>
+          <option value="csv">CSV</option>
+          <option value="json">JSON</option>
+          <option value="txt">TXT</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <select id="serviceFilter" aria-label="Service">
+          <option value="">Tous les services</option>
+          <option value="auth-service">auth-service</option>
+          <option value="inventory-service">inventory-service</option>
+          <option value="notification-service">notification-service</option>
+          <option value="order-service">order-service</option>
+          <option value="payment-service">payment-service</option>
+          <option value="user-service">user-service</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <select id="methodFilter" aria-label="Méthode HTTP">
+          <option value="">Toutes les méthodes HTTP</option>
+          <option value="GET">GET</option>
+          <option value="POST">POST</option>
+          <option value="PUT">PUT</option>
+          <option value="PATCH">PATCH</option>
+          <option value="DELETE">DELETE</option>
+        </select>
+      </div>
+
+      <button id="searchBtn" class="search-submit" type="button">
+        <i class="bi bi-search"></i>
+        Rechercher
+      </button>
+
+      <button
+        type="button"
+        id="resetFilters"
+        class="reset-btn"
+        aria-label="Réinitialiser les filtres"
+        title="Réinitialiser les filtres"
+      >
+        <i class="bi bi-arrow-counterclockwise"></i>
+      </button>
+    </div>
+  </section>
+
+  <!-- En-tête des résultats -->
+  <div class="results-header">
+    <div>
+      <h3>Résultats des journaux</h3>
+      <p id="resultsCount">Chargement des journaux...</p>
+    </div>
+
+    <div class="results-actions">
+      <label for="pageSize">Lignes par page</label>
+      <select id="pageSize">
+        <option value="10">10</option>
+        <option value="20" selected>20</option>
+        <option value="50">50</option>
+        <option value="100">100</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Tableau des journaux -->
+  <section class="logs-table-card">
+    <div class="table-responsive">
+      <table class="logs-table">
+        <colgroup>
+          <col class="timestamp-col" />
+          <col class="level-col" />
+          <col class="source-col" />
+          <col class="service-col" />
+          <col class="message-col" />
+          <col class="status-col" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th class="timestamp-column">
+              Horodatage <i class="bi bi-arrow-down-up" aria-hidden="true"></i>
+            </th>
+            <th>Niveau</th>
+            <th>Source</th>
+            <th>Service</th>
+            <th>Message</th>
+            <th>Statut</th>
+          </tr>
+        </thead>
+
+        <tbody id="logsTableBody">
+          <tr>
+            <td colspan="6" class="loading-cell">Chargement des journaux...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination-container">
+      <span id="paginationInfo">Page 1</span>
+
+      <div class="pagination-buttons">
+        <button id="prevPage" type="button" disabled>
+          <i class="bi bi-chevron-left"></i>
+          Précédent
+        </button>
+
+        <button id="nextPage" type="button">
+          Suivant
+          <i class="bi bi-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+</div>
+
+{% endblock %} {% block extra_js %}
+<script src="{{ url_for('static', filename='js/explorer.js') }}"></script>
+{% endblock %}
