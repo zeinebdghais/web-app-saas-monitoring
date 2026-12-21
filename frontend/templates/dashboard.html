@@ -1,0 +1,105 @@
+  {% extends "base.html" %}
+
+  {% block title %}Tableau de bord - LogSight{% endblock %}
+  {% block page_title %}Tableau de bord{% endblock %}
+  {% block extra_css %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+  {% endblock %}
+  {% block content %}
+    <div class="dashboard">
+
+    <div class="range-bar" id="rangeBar">
+      <button class="range-btn" data-range="15m">15 dernières minutes</button>
+      <button class="range-btn" data-range="1h">Dernière heure</button>
+        <button class="range-btn" data-range="24h">24 dernières heures</button>
+      <button class="range-btn" data-range="7d">7 derniers jours</button>
+        <button class="range-btn active" data-range="30d">30 derniers jours</button>
+    </div>
+
+    <div class="alert hidden" id="alertBox"></div>
+
+    <!-- Indicateurs (US05 à US08 + deux indicateurs du design) -->
+    <section class="kpis">
+      <div class="card kpi">
+        <div class="kpi-label">Total des journaux</div>
+        <span class="kpi-icon icon-blue"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg></span>
+        <div class="kpi-value" id="kpiTotal">–</div>
+        <div class="trend" id="trendTotal"></div>
+      </div>
+      <div class="card kpi">
+        <div class="kpi-label">Journaux en erreur</div>
+        <span class="kpi-icon icon-red"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span>
+        <div class="kpi-value" id="kpiErrors">–</div>
+        <div class="trend" id="trendErrors"></div>
+      </div>
+      <div class="card kpi">
+        <div class="kpi-label">Journaux avec avertissement</div>
+        <span class="kpi-icon icon-orange"><svg viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
+        <div class="kpi-value" id="kpiWarnings">–</div>
+        <div class="trend" id="trendWarnings"></div>
+      </div>
+      <div class="card kpi">
+        <div class="kpi-label">Services actifs</div>
+        <span class="kpi-icon icon-cyan"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="8" rx="2"/><rect x="2" y="13" width="20" height="8" rx="2"/><line x1="6" y1="7" x2="6.01" y2="7"/><line x1="6" y1="17" x2="6.01" y2="17"/></svg></span>
+        <div class="kpi-value" id="kpiServices">–</div>
+        <div class="trend" id="trendServices"></div>
+      </div>
+      <div class="card kpi">
+        <div class="kpi-label">Journaux du jour</div>
+        <span class="kpi-icon icon-green"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+        <div class="kpi-value" id="kpiToday">–</div>
+        <div class="trend">depuis minuit</div>
+      </div>
+      <div class="card kpi">
+        <div class="kpi-label">Fichiers importés</div>
+        <span class="kpi-icon icon-gray"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></span>
+        <div class="kpi-value" id="kpiFiles">–</div>
+        <div class="trend">Fichiers CSV, JSON et TXT</div>
+      </div>
+    </section>
+
+    <!-- Volume dans le temps et répartition par niveau -->
+    <section class="grid grid-volume">
+      <div class="card">
+        <h2>Volume des journaux dans le temps</h2>
+        <div class="chart-box tall"><canvas id="volumeChart"></canvas></div>
+      </div>
+      <div class="card">
+        <h2>Journaux par niveau</h2>
+        <div class="donut-wrap">
+          <div class="chart-box"><canvas id="levelChart"></canvas></div>
+          <div class="legend" id="levelLegend"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Journaux par service -->
+    <section class="card" style="margin-bottom: 12px;">
+      <h2>Journaux par service</h2>
+      <div class="chart-box tall"><canvas id="serviceChart"></canvas></div>
+    </section>
+
+    <!-- Erreurs récentes + activité récente -->
+    <section class="grid grid-lists">
+      <div class="card">
+        <div class="card-head">
+          <h2>Erreurs récentes</h2>
+          <a href="{{ url_for('explorer') }}?level=ERROR">Tout afficher</a>
+        </div>
+        <div id="recentErrors"></div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <h2>Activité récente</h2>
+          <a href="{{ url_for('activity_history') }}">Historique</a>
+        </div>
+        <div id="recentImports"></div>
+      </div>
+    </section>
+
+  </div>
+{% endblock %}
+{% block extra_js %}
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}
