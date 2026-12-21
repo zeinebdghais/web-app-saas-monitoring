@@ -1,0 +1,17 @@
+{% extends "base.html" %} {% block title %}Analyses - LogSight{% endblock %} {%
+block page_title %}Analyses{% endblock %} {% block content %}
+<section class="card" style="margin-bottom: 12px">
+  <div class="card-head">
+    <h2>Dashboard Kibana</h2>
+    <a href="http://localhost:5601/app/r/s/npxuX" target="_blank" rel="noopener"
+      >Ouvrir dans Kibana</a
+    >
+  </div>
+  <iframe
+    src="http://localhost:5601/app/dashboards#/view/8cc8cfe5-9588-431a-aee7-d6ac1cc00c24?embed=true&_g=(refreshInterval%3A(pause%3A!t%2Cvalue%3A60000)%2Ctime%3A(from%3Anow-7d%2Fd%2Cto%3Anow))"
+    title="Dashboard Kibana LogSight"
+    style="width: 100%; height: 900px; border: 0"
+    loading="lazy"
+  ></iframe>
+</section>
+{% endblock %}
