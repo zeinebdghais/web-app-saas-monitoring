@@ -1,7 +1,8 @@
 import csv
 import json
 import os
-
+from pymongo.errors import PyMongoError
+from services.mongo_service import list_imports, save_import
 from flask import Blueprint, request, jsonify
 from werkzeug.utils import secure_filename
 from datetime import datetime, timezone
@@ -100,12 +101,14 @@ def upload_file():
     # 1. Sauvegarde dans le dossier temporaire
     staging_path = os.path.join(STAGING_FOLDER, filename)
     file.save(staging_path)
+    size = os.path.getsize(staging_path)
 
     # 2. Validation
     is_valid, message = validate_file(staging_path, extension)
 
     if not is_valid:
         os.remove(staging_path)
+        save_import(filename, extension, size, "rejected", message)
 
         return jsonify({
             "error": message,
@@ -120,7 +123,7 @@ def upload_file():
     os.makedirs(os.path.dirname(final_path), exist_ok=True)
 
     os.replace(staging_path, final_path)
-
+    save_import(filename, extension, os.path.getsize(final_path), "imported")
     # 4. Informations de l'importation
     imported_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
     file_size = os.path.getsize(final_path)
@@ -333,4 +336,30 @@ def delete_file(filename):
         "deleted_file": file_deleted,
         "deleted_documents": result.get("deleted", 0),
         "status": "success",
+    }), 200
+
+
+@file_bp.route("/history", methods=["GET"])
+def import_history():
+    """
+    Historique des fichiers importés.
+
+    ---
+    tags:
+      - Historique
+    responses:
+      200:
+        description: "Imports du plus récent au plus ancien : nom, format, taille, statut, motif de refus, date"
+      503:
+        description: MongoDB indisponible
+    """
+    try:
+        imports = list_imports()
+    except PyMongoError as e:
+        return jsonify({"error": f"Historique indisponible : {str(e)}"}), 503
+
+    return jsonify({
+        "imports": imports,
+        "total": len(imports),
+        "status": "success"
     }), 200
