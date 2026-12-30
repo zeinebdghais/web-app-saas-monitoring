@@ -429,3 +429,43 @@ def stats():
         "recent_imports": recent_imports,
         "status": "success",
     }), 200
+
+
+@log_bp.route("/searches", methods=["GET"])
+def search_history():
+    """
+    Historique des recherches.
+
+    ---
+    tags:
+      - Historique
+    parameters:
+      - name: limit
+        in: query
+        type: integer
+        required: false
+        default: 50
+        description: Nombre maximum de recherches renvoyées (200 maximum)
+    responses:
+      200:
+        description: "Recherches de la plus récente à la plus ancienne : texte, filtres, nombre de résultats, date"
+      400:
+        description: Paramètre invalide
+      503:
+        description: MongoDB indisponible
+    """
+    try:
+        limit = min(max(int(request.args.get("limit", 50)), 1), 200)
+    except ValueError:
+        return jsonify({"error": "limit doit être un entier."}), 400
+
+    try:
+        searches = list_searches(limit)
+    except PyMongoError as e:
+        return jsonify({"error": f"Historique indisponible : {str(e)}"}), 503
+
+    return jsonify({
+        "searches": searches,
+        "total": len(searches),
+        "status": "success"
+    }), 200
