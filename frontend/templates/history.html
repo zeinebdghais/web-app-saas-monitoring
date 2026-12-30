@@ -1,0 +1,135 @@
+{% extends "base.html" %} {% block title %}Historique d’activité - LogSight{%
+endblock %} {% block page_title %}Historique d’activité{% endblock %} {% block
+extra_css %}
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='css/explorer.css') }}"
+/>
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='css/history.css') }}"
+/>
+{% endblock %} {% block content %}
+<div class="explorer-page history-page">
+  <!-- En-tête de la page -->
+  <div class="explorer-header">
+    <div>
+      <h2>Historique des importations</h2>
+      <p>
+        Retrouvez tous les fichiers importés dans LogSight, acceptés ou refusés.
+      </p>
+    </div>
+  </div>
+
+  <!-- Filtres et nombre de résultats -->
+  <div class="results-header">
+    <div>
+      <h3>Fichiers importés</h3>
+      <p id="historyCount">Chargement de l’historique...</p>
+    </div>
+
+    <div class="results-actions">
+      <label for="statusFilter">Statut</label>
+      <select id="statusFilter">
+        <option value="">Tous</option>
+        <option value="imported">Importé</option>
+        <option value="rejected">Refusé</option>
+      </select>
+
+      <label for="historyPageSize">Lignes par page</label>
+      <select id="historyPageSize">
+        <option value="10" selected>10</option>
+        <option value="20">20</option>
+        <option value="50">50</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Tableau de l'historique -->
+  <section class="logs-table-card">
+    <div class="table-responsive">
+      <table class="logs-table history-table">
+        <thead>
+          <tr>
+            <th>Fichier</th>
+            <th>Format</th>
+            <th>Taille</th>
+            <th>Date d’import</th>
+            <th>Statut</th>
+            <th>Motif du refus</th>
+          </tr>
+        </thead>
+
+        <tbody id="historyTableBody">
+          <tr>
+            <td colspan="6" class="loading-cell">
+              Chargement de l’historique...
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination-container">
+      <span id="historyPaginationInfo" aria-live="polite">Page 1</span>
+
+      <div class="pagination-buttons">
+        <button id="historyPrev" type="button" disabled>
+          <i class="bi bi-chevron-left"></i>
+          Précédent
+        </button>
+
+        <button id="historyNext" type="button" disabled>
+          Suivant
+          <i class="bi bi-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Historique des recherches ========== -->
+  <div class="explorer-header history-section">
+    <div>
+      <h2>Historique des recherches</h2>
+      <p>
+        Retrouvez vos recherches précédentes et relancez-les dans l’explorateur
+        de journaux.
+      </p>
+    </div>
+  </div>
+
+  <div class="results-header">
+    <div>
+      <h3>Recherches récentes</h3>
+      <p id="searchCount">Chargement de l’historique...</p>
+    </div>
+  </div>
+
+  <section class="logs-table-card">
+    <div class="table-responsive">
+      <table class="logs-table history-table searches-table">
+        <thead>
+          <tr>
+            <th>Recherche</th>
+            <th>Filtres</th>
+            <th>Résultats</th>
+            <th>Date</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody id="searchTableBody">
+          <tr>
+            <td colspan="5" class="loading-cell">
+              Chargement de l’historique...
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+{% endblock %} {% block extra_js %}
+<script src="{{ url_for('static', filename='js/history.js') }}"></script>
+{% endblock %}

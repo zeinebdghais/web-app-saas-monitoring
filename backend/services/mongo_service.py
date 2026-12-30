@@ -23,6 +23,9 @@ def _db():
     return _client[MONGO_DB]
 
 
+# ---------------------------------------------------------------
+# Historique des importations (US13, US14)
+# ---------------------------------------------------------------
 def save_import(filename, file_format, size, status, reason=None):
     """
     Enregistre un import dans la collection "imports".
@@ -62,5 +65,60 @@ def list_imports(limit=100):
     )
     return [
         {**doc, "imported_at": doc["imported_at"].isoformat()}
+        for doc in cursor
+    ]
+
+
+# ---------------------------------------------------------------
+# Historique des recherches (US15, US16)
+# ---------------------------------------------------------------
+def save_search(query, filters, total):
+    """
+    Enregistre une recherche dans la collection "searches" :
+    texte recherché, filtres appliqués, nombre de résultats et date.
+
+    Si la recherche est identique à la plus récente (même texte, mêmes
+    filtres), on met seulement à jour sa date et son nombre de résultats,
+    pour ne pas créer de doublons (changement de taille de page, rechargement).
+
+    Ne lève jamais d'exception : si MongoDB est indisponible, l'erreur est
+    journalisée et la recherche continue normalement.
+    """
+    now = datetime.now(timezone.utc)
+    try:
+        searches = _db()["searches"]
+        last = searches.find_one({}, sort=[("searched_at", DESCENDING)])
+        if last and last["query"] == query and last["filters"] == filters:
+            searches.update_one(
+                {"_id": last["_id"]},
+                {"$set": {"total": total, "searched_at": now}})
+        else:
+            searches.insert_one({
+                "query": query,
+                "filters": filters,
+                "total": total,
+                "searched_at": now,
+            })
+        return True
+    except PyMongoError as e:
+        logger.error(
+            "MongoDB indisponible : la recherche %r n'a pas été enregistrée (%s)",
+            query, e)
+        return False
+
+
+def list_searches(limit=50):
+    """
+    Historique des recherches, de la plus récente à la plus ancienne.
+    Lève PyMongoError si MongoDB est indisponible.
+    """
+    cursor = (
+        _db()["searches"]
+        .find({}, {"_id": 0})
+        .sort("searched_at", DESCENDING)
+        .limit(limit)
+    )
+    return [
+        {**doc, "searched_at": doc["searched_at"].isoformat()}
         for doc in cursor
     ]
