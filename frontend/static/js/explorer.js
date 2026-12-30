@@ -121,6 +121,7 @@ document.addEventListener("DOMContentLoaded", () => {
     };
     const rangeDuration = rangeDurations[timeRangeFilter.value];
     if (rangeDuration) {
+      params.set("time_range", timeRangeFilter.value);
       const rangeEnd = new Date();
       params.set(
         "from",

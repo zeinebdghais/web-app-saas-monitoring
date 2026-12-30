@@ -2,7 +2,8 @@ from elasticsearch import Elasticsearch, BadRequestError
 from flask import Blueprint, request, jsonify
 import os
 from datetime import datetime, timedelta, timezone
-
+from pymongo.errors import PyMongoError
+from services.mongo_service import list_searches, save_search
 from routes.file_routes import UPLOAD_FOLDER, ALLOWED_EXTENSIONS
 
 
@@ -117,6 +118,11 @@ def search_logs():
         required: false
         default: 20
         description: Nombre de logs par page (maximum 100)
+      - name: time_range
+        in: query
+        type: string
+        required: false
+        description: "Période choisie (24h, 7d, 30d), utilisée pour l'historique. Le filtrage se fait avec from et to."
     responses:
       200:
         description: "Résultats de la recherche. Avec q, chaque log contient aussi score et highlight."
@@ -149,6 +155,8 @@ def search_logs():
     method = request.args.get("method")
     date_from = request.args.get("from")
     date_to = request.args.get("to")
+    # période choisie, pour l'historique
+    time_range_label = request.args.get("time_range")
 
     # Bloc 1 : lecture de page et size
     try:
@@ -202,7 +210,25 @@ def search_logs():
         return jsonify({"error": f"Requête invalide : {str(e)}"}), 400
     except Exception as e:
         return jsonify({"error": f"Erreur de recherche : {str(e)}"}), 500
-
+    # Historique des recherches (US15) : 1re page seulement, et seulement
+    # si l'utilisateur a saisi un critère
+    if page == 1:
+        used_filters = {
+            key: value for key, value in {
+                "level": level, "service": service,
+                "source": source, "method": method,
+            }.items() if value
+        }
+        if time_range_label:
+            used_filters["time_range"] = time_range_label
+        else:
+            used_filters.update({
+                key: value for key, value in {
+                    "from": date_from, "to": date_to,
+                }.items() if value
+            })
+        if q or used_filters:
+            save_search(q, used_filters, result["hits"]["total"]["value"])
     logs = []
     for hit in result["hits"]["hits"]:
         log = hit["_source"]
