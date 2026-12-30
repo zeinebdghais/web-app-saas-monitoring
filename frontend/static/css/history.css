@@ -1,0 +1,142 @@
+/* =========================================
+   Historique des importations
+   S'appuie sur explorer.css (variables, tableau, pagination)
+   ========================================= */
+
+.history-table {
+  table-layout: auto;
+  min-width: 780px;
+}
+
+/* Nom du fichier : police normale (explorer.css met la 1re colonne en mono) */
+.history-table td:first-child {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-width: 280px;
+}
+
+/* Taille : sur une seule ligne */
+.history-table td:nth-child(3) {
+  white-space: nowrap;
+}
+
+/* Date : police mono, sans retour à la ligne */
+.history-table td:nth-child(4) {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+/* Motif du refus */
+.history-table td:nth-child(6) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  color: var(--text-secondary);
+}
+
+/* Statut */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.status-badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.status-imported {
+  color: #059669;
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+}
+
+.status-rejected {
+  color: #dc2626;
+  background: #fff0f0;
+  border-color: #ffc2c2;
+}
+
+/* Message d'erreur (MongoDB indisponible) */
+.history-table .error-cell {
+  color: #dc2626 !important;
+}
+
+/* =========================================
+   Historique des recherches
+   ========================================= */
+
+.history-section {
+  margin-top: 12px;
+}
+
+.searches-table td:first-child {
+  min-width: 160px;
+}
+
+.searches-table td:nth-child(5) {
+  white-space: nowrap;
+}
+
+.muted-text {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.filter-chip {
+  display: inline-flex;
+  gap: 4px;
+  padding: 2px 8px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.filter-chip strong {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.relaunch-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-md);
+  background: var(--accent-soft);
+  color: var(--accent-primary-hover);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.relaunch-link:hover {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: #ffffff;
+}

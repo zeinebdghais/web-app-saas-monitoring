@@ -238,7 +238,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const date = new Date(value);
     if (Number.isNaN(date.getTime())) {
-      return String(value).replace("T", " ").replace(/\.\d+Z?$/, "");
+      return String(value)
+        .replace("T", " ")
+        .replace(/\.\d+Z?$/, "");
     }
 
     return new Intl.DateTimeFormat("fr-FR", {
@@ -286,6 +288,26 @@ document.addEventListener("DOMContentLoaded", () => {
     if (currentPage < lastPage) {
       currentPage += 1;
       loadLogs();
+    }
+  });
+
+  // Pré-remplissage depuis l'URL (ex. bouton « Relancer » de l'historique)
+  const urlParams = new URLSearchParams(window.location.search);
+  [
+    [searchInput, "q"],
+    [levelFilter, "level"],
+    [sourceFilter, "source"],
+    [serviceFilter, "service"],
+    [methodFilter, "method"],
+    [timeRangeFilter, "time_range"],
+  ].forEach(([field, key]) => {
+    const value = urlParams.get(key);
+    if (value === null) {
+      return;
+    }
+    const isSelect = field.tagName === "SELECT";
+    if (!isSelect || Array.from(field.options).some((o) => o.value === value)) {
+      field.value = value;
     }
   });
 
