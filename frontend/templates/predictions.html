@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}Prédictions - LogSight{% endblock %}
+{% block page_title %}Prédictions{% endblock %}
+
+{% block extra_css %}
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='css/explorer.css') }}"
+/>
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='css/predictions.css') }}"
+/>
+{% endblock %}
+
+{% block content %}
+<div class="explorer-page predictions-page">
+  <!-- En-tête -->
+  <div class="explorer-header">
+    <div>
+      <h2>Prédiction des erreurs</h2>
+      <p>
+        Un modèle ARIMA saisonnier, entraîné sur l’historique des logs, prévoit
+        le nombre d’erreurs des prochaines heures avec un intervalle de
+        confiance à 95 %.
+      </p>
+    </div>
+  </div>
+
+  <!-- Alerte préventive -->
+  <div id="forecastAlert" class="forecast-alert hidden" role="status"></div>
+
+  <!-- Indicateurs -->
+  <section class="forecast-kpis">
+    <div class="forecast-kpi">
+      <span id="kpiRecentLabel" class="forecast-kpi-label">Erreurs réelles</span>
+      <strong id="kpiRecent" class="forecast-kpi-value">-</strong>
+    </div>
+    <div class="forecast-kpi">
+      <span id="kpiPredictedLabel" class="forecast-kpi-label">Erreurs prévues</span>
+      <strong id="kpiPredicted" class="forecast-kpi-value">-</strong>
+    </div>
+    <div class="forecast-kpi">
+      <span class="forecast-kpi-label">Variation prévue</span>
+      <strong id="kpiChange" class="forecast-kpi-value">-</strong>
+    </div>
+  </section>
+
+  <!-- Réglages -->
+  <div class="results-header">
+    <div>
+      <h3>Erreurs par heure</h3>
+      <p id="forecastSubtitle">Chargement de la prévision...</p>
+    </div>
+
+    <div class="results-actions">
+      <label for="historyHours">Historique</label>
+      <select id="historyHours">
+        <option value="72">3 jours</option>
+        <option value="168" selected>7 jours</option>
+        <option value="336">14 jours</option>
+      </select>
+
+      <label for="forecastHorizon">Prévision</label>
+      <select id="forecastHorizon">
+        <option value="12">12 heures</option>
+        <option value="24" selected>24 heures</option>
+        <option value="48">48 heures</option>
+      </select>
+
+      <label for="alertThreshold">Seuil d’alerte (%)</label>
+      <input id="alertThreshold" type="number" min="0" max="1000" value="25" />
+    </div>
+  </div>
+
+  <!-- Graphique -->
+  <section class="logs-table-card forecast-chart-card">
+    <div class="forecast-chart-box">
+      <canvas id="forecastChart"></canvas>
+    </div>
+    <div id="forecastMessage" class="forecast-message hidden"></div>
+  </section>
+
+  <p id="forecastNote" class="forecast-note"></p>
+</div>
+{% endblock %} {% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+<script src="{{ url_for('static', filename='js/predictions.js') }}"></script>
+{% endblock %}

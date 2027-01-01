@@ -1,7 +1,7 @@
 import os
 from flask import Flask, redirect, render_template, request, url_for
 from flasgger import Swagger
-
+from routes.ml_routes import ml_bp
 from routes.file_routes import file_bp
 from routes.log_routes import log_bp
 
@@ -46,6 +46,7 @@ Swagger(app, config=swagger_config)
 # Enregistrement des Blueprints
 app.register_blueprint(file_bp, url_prefix="/api/files")
 app.register_blueprint(log_bp, url_prefix="/api/logs")
+app.register_blueprint(ml_bp, url_prefix="/api/ml")
 
 
 @app.route("/upload", methods=["GET"])
@@ -81,6 +82,11 @@ def activity_history():
 @app.route("/settings", methods=["GET"])
 def settings():
     return render_template("settings.html")
+
+
+@app.route("/predictions", methods=["GET"])
+def predictions():
+    return render_template("predictions.html")
 
 
 if __name__ == "__main__":
