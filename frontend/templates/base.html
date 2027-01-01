@@ -39,12 +39,18 @@
 
         <!-- Navigation -->
         <nav class="sidebar-nav">
-          <a href="{{ url_for('dashboard') }}" class="{{ nav_class('dashboard') }}">
+          <a
+            href="{{ url_for('dashboard') }}"
+            class="{{ nav_class('dashboard') }}"
+          >
             <i class="bi bi-grid"></i>
             <span>Vue d’ensemble</span>
           </a>
 
-          <a href="{{ url_for('explorer') }}" class="{{ nav_class('explorer') }}">
+          <a
+            href="{{ url_for('explorer') }}"
+            class="{{ nav_class('explorer') }}"
+          >
             <i class="bi bi-search"></i>
             <span>Explorateur de journaux</span>
           </a>
@@ -54,17 +60,34 @@
             <span>Importer des journaux</span>
           </a>
 
-          <a href="{{ url_for('analytics') }}" class="{{ nav_class('analytics') }}">
+          <a
+            href="{{ url_for('analytics') }}"
+            class="{{ nav_class('analytics') }}"
+          >
             <i class="bi bi-bar-chart-line"></i>
             <span>Analyses</span>
           </a>
 
-          <a href="{{ url_for('activity_history') }}" class="{{ nav_class('activity_history') }}">
+          <a
+            href="{{ url_for('activity_history') }}"
+            class="{{ nav_class('activity_history') }}"
+          >
             <i class="bi bi-activity"></i>
             <span>Historique d’activité</span>
           </a>
 
-          <a href="{{ url_for('settings') }}" class="{{ nav_class('settings') }}">
+          <a
+            href="{{ url_for('predictions') }}"
+            class="{{ nav_class('predictions') }}"
+          >
+            <i class="bi bi-graph-up-arrow"></i>
+            <span>Prédictions</span>
+          </a>
+
+          <a
+            href="{{ url_for('settings') }}"
+            class="{{ nav_class('settings') }}"
+          >
             <i class="bi bi-gear"></i>
             <span>Paramètres</span>
           </a>
